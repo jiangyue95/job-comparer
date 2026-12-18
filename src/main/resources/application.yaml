@@ -21,15 +21,20 @@ spring:
       api-key: ${ANTHROPIC_API_KEY}
       chat:
         options:
-          model: claude-sonnet-4-5
-          temperature: 0.7
+          model: claude-haiku-5-5
+          temperature: 1.0     # Claude 5.x only accepts the default; Spring AI 1.1 always sends one
           max-tokens: 2048
+          thinking:
+            type: disabled     # otherwise the thinking block comes first and .content() returns ""
     openai:
       api-key: ${DEEPSEEK_API_KEY}
       base-url: https://api.deepseek.com
       chat:
         options:
-          model: deepseek-chat
+          model: deepseek-flash
+          extra-body:
+            thinking:
+              type: disabled   # DeepSeek turns thinking on by default
   servlet:
     multipart:
       max-file-size: 2MB    # maximum size of a single file
